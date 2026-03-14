@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CuongVH - Hệ thống Nông nghiệp Thông minh</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --bg-primary: #0a0f1c;
+      --bg-secondary: #111827;
+      --bg-card: rgba(17, 24, 39, 0.7);
+      --border-card: rgba(255, 255, 255, 0.08);
+      --text-primary: #f1f5f9;
+      --text-secondary: #94a3b8;
+      --accent-green: #22c55e;
+      --accent-blue: #3b82f6;
+      --accent-amber: #f59e0b;
+      --glow-green: rgba(34, 197, 94, 0.15);
+      --glow-blue: rgba(59, 130, 246, 0.15);
+      --glow-amber: rgba(245, 158, 11, 0.15);
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ===== ANIMATED BACKGROUND ===== */
+    .bg-animation {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .bg-animation .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(100px);
+      opacity: 0.3;
+      animation: float 20s ease-in-out infinite;
+    }
+
+    .bg-animation .orb:nth-child(1) {
+      width: 500px; height: 500px;
+      background: var(--accent-green);
+      top: -10%; left: -10%;
+      animation-delay: 0s;
+    }
+    .bg-animation .orb:nth-child(2) {
+      width: 400px; height: 400px;
+      background: var(--accent-blue);
+      top: 50%; right: -10%;
+      animation-delay: -7s;
+    }
+    .bg-animation .orb:nth-child(3) {
+      width: 350px; height: 350px;
+      background: var(--accent-amber);
+      bottom: -10%; left: 30%;
+      animation-delay: -14s;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      25% { transform: translate(50px, -30px) scale(1.1); }
+      50% { transform: translate(-20px, 50px) scale(0.95); }
+      75% { transform: translate(30px, 20px) scale(1.05); }
+    }
+
+    /* ===== PORTAL VIEW ===== */
+    .portal-container {
+      position: relative;
+      z-index: 1;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 20px;
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+
+    .portal-container.hidden {
+      opacity: 0;
+      transform: scale(0.95);
+      pointer-events: none;
+      position: absolute;
+    }
+
+    /* Header */
+    .portal-header {
+      text-align: center;
+      margin-bottom: 60px;
+      animation: fadeInUp 0.8s ease;
+    }
+
+    .portal-logo {
+      width: 80px; height: 80px;
+      background: linear-gradient(135deg, var(--accent-green), #15803d);
+      border-radius: 20px;
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 24px;
+      font-size: 36px;
+      box-shadow: 0 8px 32px rgba(34, 197, 94, 0.3);
+      animation: pulse-glow 3s ease-in-out infinite;
+    }
+
+    @keyframes pulse-glow {
+      0%, 100% { box-shadow: 0 8px 32px rgba(34, 197, 94, 0.3); }
+      50% { box-shadow: 0 8px 48px rgba(34, 197, 94, 0.5); }
+    }
+
+    .portal-header h1 {
+      font-size: 42px;
+      font-weight: 800;
+      background: linear-gradient(135deg, #f1f5f9, #94a3b8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      letter-spacing: -0.5px;
+    }
+
+    .portal-header p {
+      font-size: 18px;
+      color: var(--text-secondary);
+      margin-top: 12px;
+      font-weight: 300;
+    }
+
+    /* Cards Grid */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+      max-width: 1100px;
+      width: 100%;
+    }
+
+    @media (max-width: 900px) {
+      .cards-grid { grid-template-columns: 1fr; max-width: 420px; }
+    }
+
+    /* Card */
+    .app-card {
+      position: relative;
+      background: var(--bg-card);
+      backdrop-filter: blur(20px);
+      border: 1px solid var(--border-card);
+      border-radius: 24px;
+      padding: 36px 28px 32px;
+      cursor: pointer;
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      overflow: hidden;
+      animation: fadeInUp 0.8s ease both;
+    }
+
+    .app-card:nth-child(1) { animation-delay: 0.1s; }
+    .app-card:nth-child(2) { animation-delay: 0.25s; }
+    .app-card:nth-child(3) { animation-delay: 0.4s; }
+
+    .app-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 24px;
+      opacity: 0;
+      transition: opacity 0.4s ease;
+    }
+
+    .app-card[data-app="traceability"]::before { background: radial-gradient(ellipse at top, var(--glow-green), transparent 70%); }
+    .app-card[data-app="agriculture"]::before { background: radial-gradient(ellipse at top, var(--glow-blue), transparent 70%); }
+    .app-card[data-app="farm"]::before { background: radial-gradient(ellipse at top, var(--glow-amber), transparent 70%); }
+
+    .app-card:hover {
+      transform: translateY(-8px);
+      border-color: rgba(255, 255, 255, 0.15);
+    }
+
+    .app-card:hover::before { opacity: 1; }
+
+    .app-card:active { transform: translateY(-4px) scale(0.98); }
+
+    .card-icon {
+      position: relative;
+      z-index: 1;
+      width: 64px; height: 64px;
+      border-radius: 16px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 28px;
+      margin-bottom: 24px;
+      transition: transform 0.3s ease;
+    }
+
+    .app-card:hover .card-icon { transform: scale(1.1); }
+
+    .app-card[data-app="traceability"] .card-icon {
+      background: linear-gradient(135deg, rgba(34, 197, 94, 0.2), rgba(34, 197, 94, 0.05));
+      border: 1px solid rgba(34, 197, 94, 0.3);
+    }
+    .app-card[data-app="agriculture"] .card-icon {
+      background: linear-gradient(135deg, rgba(59, 130, 246, 0.2), rgba(59, 130, 246, 0.05));
+      border: 1px solid rgba(59, 130, 246, 0.3);
+    }
+    .app-card[data-app="farm"] .card-icon {
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.2), rgba(245, 158, 11, 0.05));
+      border: 1px solid rgba(245, 158, 11, 0.3);
+    }
+
+    .card-content { position: relative; z-index: 1; }
+
+    .card-content h3 {
+      font-size: 22px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      letter-spacing: -0.3px;
+    }
+
+    .card-content .subtitle {
+      font-size: 13px;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      margin-bottom: 14px;
+    }
+
+    .app-card[data-app="traceability"] .subtitle { color: var(--accent-green); }
+    .app-card[data-app="agriculture"] .subtitle { color: var(--accent-blue); }
+    .app-card[data-app="farm"] .subtitle { color: var(--accent-amber); }
+
+    .card-content .description {
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.7;
+      margin-bottom: 24px;
+    }
+
+    .card-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+
+    .tag {
+      font-size: 11px;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    .card-action {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      transition: gap 0.3s ease;
+    }
+
+    .app-card[data-app="traceability"] .card-action { color: var(--accent-green); }
+    .app-card[data-app="agriculture"] .card-action { color: var(--accent-blue); }
+    .app-card[data-app="farm"] .card-action { color: var(--accent-amber); }
+
+    .app-card:hover .card-action { gap: 14px; }
+
+    .card-action .arrow {
+      font-size: 18px;
+      transition: transform 0.3s ease;
+    }
+
+    .app-card:hover .card-action .arrow { transform: translateX(4px); }
+
+    /* ===== APP VIEWER ===== */
+    .app-viewer {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: var(--bg-primary);
+      display: none;
+      flex-direction: column;
+    }
+
+    .app-viewer.active {
+      display: flex;
+      animation: fadeIn 0.4s ease;
+    }
+
+    .viewer-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 20px;
+      height: 56px;
+      background: var(--bg-secondary);
+      border-bottom: 1px solid var(--border-card);
+      flex-shrink: 0;
+    }
+
+    .viewer-toolbar .toolbar-left {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .btn-back {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text-primary);
+      font-size: 13px;
+      font-weight: 500;
+      font-family: 'Inter', sans-serif;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-back:hover {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: rgba(255, 255, 255, 0.2);
+    }
+
+    .viewer-app-name {
+      font-size: 15px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .viewer-app-name .dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: var(--accent-green);
+      animation: blink 2s ease-in-out infinite;
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.3; }
+    }
+
+    .btn-new-tab {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 10px;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 12px;
+      font-family: 'Inter', sans-serif;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-new-tab:hover {
+      color: var(--text-primary);
+      border-color: rgba(255, 255, 255, 0.2);
+    }
+
+    .app-frame {
+      flex: 1;
+      border: none;
+      width: 100%;
+      background: #fff;
+    }
+
+    /* Animations */
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    /* Footer */
+    .portal-footer {
+      margin-top: 60px;
+      text-align: center;
+      color: var(--text-secondary);
+      font-size: 13px;
+      opacity: 0.6;
+      animation: fadeInUp 0.8s ease 0.6s both;
+    }
+
+    /* Loading spinner */
+    .frame-loading {
+      position: absolute;
+      inset: 56px 0 0 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--bg-primary);
+      z-index: 2;
+      transition: opacity 0.3s ease;
+    }
+
+    .frame-loading.hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .spinner {
+      width: 40px; height: 40px;
+      border: 3px solid rgba(255, 255, 255, 0.1);
+      border-top-color: var(--accent-green);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Animated Background -->
+  <div class="bg-animation">
+    <div class="orb"></div>
+    <div class="orb"></div>
+    <div class="orb"></div>
+  </div>
+
+  <!-- Portal Home -->
+  <div class="portal-container" id="portalHome">
+    <header class="portal-header">
+      <div class="portal-logo">🌿</div>
+      <h1>CuongVH Agriculture</h1>
+      <p>Hệ sinh thái quản lý nông nghiệp thông minh</p>
+    </header>
+
+    <div class="cards-grid">
+      <!-- Card 1: Product Traceability -->
+      <div class="app-card" data-app="traceability" data-url="http://localhost:3001" data-name="AgroTrace - Truy xuất nguồn gốc" onclick="openApp(this)">
+        <div class="card-icon">🔗</div>
+        <div class="card-content">
+          <div class="subtitle">AgroTrace</div>
+          <h3>Truy xuất nguồn gốc</h3>
+          <p class="description">Hệ thống truy xuất nguồn gốc & chuỗi cung ứng nông nghiệp. Quản lý sản phẩm, nhà cung cấp, truy vết toàn bộ quy trình.</p>
+          <div class="card-tags">
+            <span class="tag">Sản phẩm</span>
+            <span class="tag">Nhà cung cấp</span>
+            <span class="tag">Truy vết</span>
+            <span class="tag">Báo cáo</span>
+          </div>
+          <div class="card-action">
+            <span>Mở ứng dụng</span>
+            <span class="arrow">→</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 2: Smart Agriculture -->
+      <div class="app-card" data-app="agriculture" data-url="http://localhost:3002" data-name="AgriTech IoT - Nông nghiệp chính xác" onclick="openApp(this)">
+        <div class="card-icon">📡</div>
+        <div class="card-content">
+          <div class="subtitle">AgriTech IoT</div>
+          <h3>Nông nghiệp chính xác</h3>
+          <p class="description">Giám sát thời gian thực với cảm biến IoT. Tự động hóa tưới tiêu, theo dõi thời tiết và bản đồ GIS nông nghiệp.</p>
+          <div class="card-tags">
+            <span class="tag">IoT Sensors</span>
+            <span class="tag">Tự động hóa</span>
+            <span class="tag">GIS</span>
+            <span class="tag">Thời tiết</span>
+          </div>
+          <div class="card-action">
+            <span>Mở ứng dụng</span>
+            <span class="arrow">→</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 3: Farm Management -->
+      <div class="app-card" data-app="farm" data-url="http://localhost:3003" data-name="FMS - Quản lý trang trại" onclick="openApp(this)">
+        <div class="card-icon">🌾</div>
+        <div class="card-content">
+          <div class="subtitle">FMS</div>
+          <h3>Quản lý trang trại</h3>
+          <p class="description">Quản lý nhật ký sản xuất, kho vật tư, tài chính, kế hoạch mùa vụ và quy trình làm việc toàn diện.</p>
+          <div class="card-tags">
+            <span class="tag">Sản xuất</span>
+            <span class="tag">Kho vật tư</span>
+            <span class="tag">Tài chính</span>
+            <span class="tag">Mùa vụ</span>
+          </div>
+          <div class="card-action">
+            <span>Mở ứng dụng</span>
+            <span class="arrow">→</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="portal-footer">
+      © 2026 CuongVH — Smart Agriculture Platform
+    </footer>
+  </div>
+
+  <!-- App Viewer (iframe) -->
+  <div class="app-viewer" id="appViewer">
+    <div class="viewer-toolbar">
+      <div class="toolbar-left">
+        <button class="btn-back" onclick="closeApp()">
+          <span>←</span>
+          <span>Trang chủ</span>
+        </button>
+        <div class="viewer-app-name">
+          <span class="dot"></span>
+          <span id="viewerAppName">App Name</span>
+        </div>
+      </div>
+      <button class="btn-new-tab" id="btnNewTab" onclick="openInNewTab()">
+        Mở tab mới ↗
+      </button>
+    </div>
+    <div class="frame-loading" id="frameLoading">
+      <div class="spinner"></div>
+    </div>
+    <iframe class="app-frame" id="appFrame" src="about:blank"></iframe>
+  </div>
+
+  <script>
+    let currentUrl = '';
+
+    function openApp(card) {
+      const url = card.dataset.url;
+      const name = card.dataset.name;
+      currentUrl = url;
+
+      document.getElementById('portalHome').classList.add('hidden');
+      document.getElementById('appViewer').classList.add('active');
+      document.getElementById('viewerAppName').textContent = name;
+
+      const loading = document.getElementById('frameLoading');
+      loading.classList.remove('hidden');
+
+      const frame = document.getElementById('appFrame');
+      frame.src = url;
+      frame.onload = () => {
+        loading.classList.add('hidden');
+      };
+    }
+
+    function closeApp() {
+      document.getElementById('appViewer').classList.remove('active');
+      document.getElementById('portalHome').classList.remove('hidden');
+      document.getElementById('appFrame').src = 'about:blank';
+      currentUrl = '';
+    }
+
+    function openInNewTab() {
+      if (currentUrl) {
+        window.open(currentUrl, '_blank');
+      }
+    }
+
+    // Keyboard shortcut: Escape to go back
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeApp();
+    });
+  </script>
+</body>
+</html>
