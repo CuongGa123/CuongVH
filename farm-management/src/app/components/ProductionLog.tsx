@@ -1,3 +1,7 @@
+/**
+ * Copyright (c) 2026 CÔNG TY TNHH TOLATECH
+ * All rights reserved.
+ */
 import { useState } from "react";
 import { Plus, Search, Calendar, MapPin, Filter } from "lucide-react";
 

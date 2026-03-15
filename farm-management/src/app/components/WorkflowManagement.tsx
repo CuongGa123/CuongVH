@@ -1,3 +1,7 @@
+/**
+ * Copyright (c) 2026 CÔNG TY TNHH TOLATECH
+ * All rights reserved.
+ */
 import { useState } from "react";
 import { Plus, Play, Pause, CheckCircle, Clock, User, Edit, Trash2, X } from "lucide-react";
 

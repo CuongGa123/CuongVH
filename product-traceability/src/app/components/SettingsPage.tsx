@@ -1,3 +1,7 @@
+/**
+ * Copyright (c) 2026 CÔNG TY TNHH TOLATECH
+ * All rights reserved.
+ */
 import { useState } from 'react';
 import { Save, Bell, Shield, Globe, Palette } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle } from './ui/card';

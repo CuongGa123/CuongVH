@@ -1,3 +1,7 @@
+/**
+ * Copyright (c) 2026 CÔNG TY TNHH TOLATECH
+ * All rights reserved.
+ */
 import { useAuth } from '../context/AuthContext';
 import { useData } from '../context/DataContext';
 import { stats, activityLogs, roleLabels, roleIcons } from '../data/mockData';

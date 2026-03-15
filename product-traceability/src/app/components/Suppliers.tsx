@@ -1,3 +1,7 @@
+/**
+ * Copyright (c) 2026 CÔNG TY TNHH TOLATECH
+ * All rights reserved.
+ */
 import { useState } from 'react';
 import { Building2, MapPin, Phone, Award, Star, Plus, Pencil, Trash2, Search } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle } from './ui/card';

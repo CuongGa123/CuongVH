@@ -1,3 +1,7 @@
+/**
+ * Copyright (c) 2026 CÔNG TY TNHH TOLATECH
+ * All rights reserved.
+ */
 import React, { useState } from 'react'
 
 const ERROR_IMG_SRC =

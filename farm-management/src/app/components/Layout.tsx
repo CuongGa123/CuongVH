@@ -1,3 +1,7 @@
+/**
+ * Copyright (c) 2026 CÔNG TY TNHH TOLATECH
+ * All rights reserved.
+ */
 import { Outlet, Link, Navigate, useLocation, useNavigate } from "react-router";
 import { 
   LayoutDashboard, 
@@ -120,6 +124,9 @@ export default function Layout() {
       {/* Main Content */}
       <main className="flex-1 overflow-auto">
         <Outlet />
+        <footer className="py-3 px-4 text-center text-xs text-gray-400 border-t border-gray-100 mt-4">
+          © 2026 CÔNG TY TNHH TOLATECH. Tất cả các quyền được bảo lưu.
+        </footer>
       </main>
     </div>
   );

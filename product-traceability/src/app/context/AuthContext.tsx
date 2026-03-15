@@ -1,3 +1,7 @@
+/**
+ * Copyright (c) 2026 CÔNG TY TNHH TOLATECH
+ * All rights reserved.
+ */
 import { createContext, useContext, useState, useCallback, type ReactNode } from 'react';
 import { type User, type UserRole, users } from '../data/mockData';
 

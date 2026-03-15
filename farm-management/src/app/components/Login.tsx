@@ -1,3 +1,7 @@
+/**
+ * Copyright (c) 2026 CÔNG TY TNHH TOLATECH
+ * All rights reserved.
+ */
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router";
 import { Sprout, User as UserIcon, Lock } from "lucide-react";
@@ -40,6 +44,21 @@ export default function Login() {
 
     if (user) {
       localStorage.setItem("currentUser", JSON.stringify(user));
+
+      // Log login event to database
+      try {
+        fetch('/api/login-log.php', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            app_name: 'farm-management',
+            username: user.username,
+            user_role: user.role,
+            user_agent: navigator.userAgent,
+          }),
+        }).catch(() => {}); // fire-and-forget
+      } catch {}
+
       navigate("/");
     } else {
       setError("Tên đăng nhập hoặc mật khẩu không đúng");
@@ -118,6 +137,9 @@ export default function Login() {
           </div>
         </div>
       </div>
+      <footer className="mt-6 text-center text-xs text-gray-400">
+        © 2026 CÔNG TY TNHH TOLATECH. Tất cả các quyền được bảo lưu.
+      </footer>
     </div>
   );
 }

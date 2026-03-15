@@ -1,3 +1,7 @@
+/**
+ * Copyright (c) 2026 CÔNG TY TNHH TOLATECH
+ * All rights reserved.
+ */
 import { BrowserRouter, Routes, Route } from "react-router";
 import Layout from "./components/Layout";
 import Login from "./components/Login";

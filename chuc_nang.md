@@ -1,4 +1,8 @@
+# CÔNG TY TNHH TOLATECH
+
 # TỔNG HỢP CHỨC NĂNG 3 PHẦN MỀM NÔNG NGHIỆP
+
+> **Bản quyền © 2026 CÔNG TY TNHH TOLATECH.** Tất cả các quyền được bảo lưu.
 
 ---
 
@@ -58,14 +62,24 @@ Trang trại (Farm)          Chế biến (Processor)       Phân phối (Distri
 ### Vai trò
 Hệ thống **giám sát và điều khiển tự động hóa** nông nghiệp dựa trên dữ liệu cảm biến IoT, vệ tinh và drone. Hỗ trợ ra quyết định canh tác dựa trên dữ liệu thời gian thực.
 
+### Các vai trò người dùng (4 roles)
+
+| Vai trò | Mô tả | Quyền hạn |
+|---------|-------|-----------|
+| **Admin** (Quản trị viên) | Quản trị hệ thống | Toàn quyền quản lý hệ thống IoT, cấu hình cảm biến, người dùng |
+| **Engineer** (Kỹ sư nông nghiệp) | Chuyên gia canh tác | Giám sát cây trồng, phân tích dữ liệu đất, nước, thời tiết |
+| **IoT Tech** (Kỹ thuật viên IoT) | Kỹ thuật thiết bị | Quản lý thiết bị cảm biến, bảo trì hệ thống tự động hóa |
+| **Zone Manager** (Quản lý vùng) | Quản lý khu vực | Giám sát vùng canh tác, xem bản đồ GIS, báo cáo khu vực |
+
 ### Danh sách chức năng
 
 | # | Trang | Chức năng chính |
 |---|-------|-----------------|
-| 1 | **Dashboard** | Tổng quan: cảm biến hoạt động, nhiệt độ TB, khu tưới hoạt động, tổng diện tích. Thời tiết (nhiệt độ, độ ẩm, lượng mưa, gió, bức xạ mặt trời). Biểu đồ độ ẩm đất, NDVI, phân bố sức khỏe cây trồng. Trạng thái cảm biến với cảnh báo |
-| 2 | **Field Monitoring** (Giám sát thực địa) | Chọn cảm biến → xem chi tiết: **Tổng quan** (độ ẩm đất, pH, nhiệt độ đất, biểu đồ xu hướng 7 ngày, vị trí GPS), **Dinh dưỡng** (N-P-K với ngưỡng tối ưu, khuyến nghị bón phân), **Lịch sử** (biểu đồ đo lường), **Thời tiết** (điều kiện hiện tại, ảnh hưởng đến canh tác) |
-| 3 | **Automation Control** (Điều khiển tự động) | Quản lý khu vực tưới tiêu (bật/tắt, chế độ tự động, lên lịch). Cài đặt ngưỡng tự động (độ ẩm, pH, nitơ) bằng slider. Lịch trình bón phân tự động (N-P-K). Nhật ký hoạt động |
-| 4 | **GIS Mapping** (Bản đồ GIS & NDVI) | Bản đồ thực địa 3 lớp (vệ tinh, NDVI, cảm biến). Chi tiết vùng canh tác (tên, loại cây, diện tích, NDVI, sức khỏe, khuyến nghị). Phân tích NDVI, so sánh vùng, theo dõi thời gian. Xuất dữ liệu GIS |
+| 1 | **Login** | Đăng nhập hệ thống: chọn vai trò hoặc đăng nhập bằng tài khoản. Hiển thị 4 vai trò demo với mô tả chi tiết |
+| 2 | **Dashboard** | Tổng quan: cảm biến hoạt động, nhiệt độ TB, khu tưới hoạt động, tổng diện tích. Thời tiết (nhiệt độ, độ ẩm, lượng mưa, gió, bức xạ mặt trời). Biểu đồ độ ẩm đất, NDVI, phân bố sức khỏe cây trồng. Trạng thái cảm biến với cảnh báo |
+| 3 | **Field Monitoring** (Giám sát thực địa) | Chọn cảm biến → xem chi tiết: **Tổng quan** (độ ẩm đất, pH, nhiệt độ đất, biểu đồ xu hướng 7 ngày, vị trí GPS), **Dinh dưỡng** (N-P-K với ngưỡng tối ưu, khuyến nghị bón phân), **Lịch sử** (biểu đồ đo lường), **Thời tiết** (điều kiện hiện tại, ảnh hưởng đến canh tác) |
+| 4 | **Automation Control** (Điều khiển tự động) | Quản lý khu vực tưới tiêu (bật/tắt, chế độ tự động, lên lịch). Cài đặt ngưỡng tự động (độ ẩm, pH, nitơ) bằng slider. Lịch trình bón phân tự động (N-P-K). Nhật ký hoạt động |
+| 5 | **GIS Mapping** (Bản đồ GIS & NDVI) | Bản đồ thực địa 3 lớp (vệ tinh, NDVI, cảm biến). Chi tiết vùng canh tác (tên, loại cây, diện tích, NDVI, sức khỏe, khuyến nghị). Phân tích NDVI, so sánh vùng, theo dõi thời gian. Xuất dữ liệu GIS |
 
 ### Các chỉ số giám sát
 
@@ -187,3 +201,31 @@ Hệ thống **quản lý vận hành trang trại** toàn diện: ghi chép s�
 | Smart Agriculture → Farm Management | Dữ liệu sensor (độ ẩm, pH, N-P-K), NDVI, khuyến nghị canh tác |
 | Farm Management → Product Traceability | Nhật ký sản xuất, chi phí, người thực hiện, chuẩn VietGAP/GlobalGAP |
 | Product Traceability → Người tiêu dùng | QR Code → thông tin nguồn gốc, hành trình sản phẩm |
+
+---
+
+## 4. 🔐 HỆ THỐNG GHI LOG ĐĂNG NHẬP (Chung cho cả 3 phần mềm)
+
+### Vai trò
+Hệ thống **ghi nhận và giám sát** toàn bộ hoạt động đăng nhập từ tất cả 3 phần mềm. Lưu trữ vào MySQL database, hỗ trợ truy vấn lịch sử đăng nhập.
+
+### Thông tin ghi nhận
+
+| Trường | Mô tả |
+|--------|-------|
+| **App Name** | Phần mềm đăng nhập (product-traceability, smart-agriculture, farm-management) |
+| **Username** | Tên tài khoản đăng nhập |
+| **User Role** | Vai trò người dùng |
+| **IP Address** | Địa chỉ IP máy đăng nhập (hỗ trợ IPv4/IPv6) |
+| **Device Type** | Loại thiết bị (Desktop, Mobile, Tablet) |
+| **Browser** | Trình duyệt (Chrome, Firefox, Safari, Edge...) |
+| **OS** | Hệ điều hành (Windows, macOS, Android, iOS, Linux) |
+| **Login Time** | Thời gian đăng nhập chính xác |
+
+### API Endpoints
+
+| Endpoint | Method | Chức năng |
+|----------|--------|-----------|
+| `/api/login-log.php` | POST | Ghi log đăng nhập mới |
+| `/api/get-logs.php` | GET | Xem lịch sử đăng nhập (lọc theo app, IP) |
+| `/api/setup-db.php` | GET | Khởi tạo database (chạy 1 lần) |

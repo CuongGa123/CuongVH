@@ -1,3 +1,7 @@
+/**
+ * Copyright (c) 2026 CÔNG TY TNHH TOLATECH
+ * All rights reserved.
+ */
 import { Link } from "react-router";
 import { Home } from "lucide-react";
 import { Button } from "./ui/button";

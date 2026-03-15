@@ -1,3 +1,7 @@
+/**
+ * Copyright (c) 2026 CÔNG TY TNHH TOLATECH
+ * All rights reserved.
+ */
 import * as React from "react";
 
 const MOBILE_BREAKPOINT = 768;

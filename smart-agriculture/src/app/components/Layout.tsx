@@ -1,7 +1,30 @@
-import { Outlet, NavLink } from "react-router";
-import { LayoutDashboard, Thermometer, Settings, Map, Leaf } from "lucide-react";
+/**
+ * Copyright (c) 2026 CÔNG TY TNHH TOLATECH
+ * All rights reserved.
+ */
+import { Outlet, NavLink, Navigate, useNavigate } from "react-router";
+import { LayoutDashboard, Thermometer, Settings, Map, Leaf, LogOut } from "lucide-react";
+import { useState } from "react";
+import { roleLabels, roleIcons, type SmartAgriRole } from "../pages/Login";
 
 export function Layout() {
+  const navigate = useNavigate();
+  const [currentUser] = useState<any>(() => {
+    try {
+      const userStr = localStorage.getItem("smartAgriUser");
+      return userStr ? JSON.parse(userStr) : null;
+    } catch { return null; }
+  });
+
+  if (!currentUser) {
+    return <Navigate to="/login" replace />;
+  }
+
+  const handleLogout = () => {
+    localStorage.removeItem("smartAgriUser");
+    navigate("/login");
+  };
+
   const navItems = [
     { to: "/", icon: LayoutDashboard, label: "Tổng Quan" },
     { to: "/monitoring", icon: Thermometer, label: "Giám Sát" },
@@ -25,10 +48,19 @@ export function Layout() {
               </div>
             </div>
             
-            <div className="flex items-center gap-2">
-              <div className="px-3 py-1 bg-green-100 text-green-700 rounded-full text-sm">
-                Hoạt động
+            <div className="flex items-center gap-3">
+              <div className="flex items-center gap-2 px-3 py-1.5 bg-green-50 rounded-full">
+                <span className="text-sm">{roleIcons[currentUser.role as SmartAgriRole]}</span>
+                <span className="text-sm text-green-700 font-medium">{roleLabels[currentUser.role as SmartAgriRole]}</span>
               </div>
+              <span className="text-sm text-gray-600">{currentUser.name}</span>
+              <button
+                onClick={handleLogout}
+                className="p-2 text-gray-400 hover:text-red-500 transition-colors"
+                title="Đăng xuất"
+              >
+                <LogOut size={18} />
+              </button>
             </div>
           </div>
         </div>
@@ -63,6 +95,11 @@ export function Layout() {
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <Outlet />
       </main>
+
+      {/* Copyright Footer */}
+      <footer className="py-3 text-center text-xs text-gray-400 border-t border-gray-200">
+        © 2026 CÔNG TY TNHH TOLATECH. Tất cả các quyền được bảo lưu.
+      </footer>
     </div>
   );
 }

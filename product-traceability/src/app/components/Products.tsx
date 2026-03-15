@@ -1,3 +1,7 @@
+/**
+ * Copyright (c) 2026 CÔNG TY TNHH TOLATECH
+ * All rights reserved.
+ */
 import { useState } from 'react';
 import { Link } from 'react-router';
 import { Search, Package, ChevronRight, Plus, Pencil, Trash2, X } from 'lucide-react';

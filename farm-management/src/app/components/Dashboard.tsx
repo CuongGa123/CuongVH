@@ -1,3 +1,7 @@
+/**
+ * Copyright (c) 2026 CÔNG TY TNHH TOLATECH
+ * All rights reserved.
+ */
 import { TrendingUp, TrendingDown, Sprout, Package, DollarSign, AlertTriangle } from "lucide-react";
 
 const revenueData = [

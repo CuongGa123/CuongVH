@@ -1,3 +1,7 @@
+/**
+ * Copyright (c) 2026 CÔNG TY TNHH TOLATECH
+ * All rights reserved.
+ */
 export type UserRole = 'admin' | 'farm' | 'processor' | 'distributor' | 'retailer' | 'inspector';
 
 export interface User {

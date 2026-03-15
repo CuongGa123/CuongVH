@@ -1,3 +1,7 @@
+/**
+ * Copyright (c) 2026 CÔNG TY TNHH TOLATECH
+ * All rights reserved.
+ */
 import { createBrowserRouter } from 'react-router';
 import { Root } from './components/Root';
 import { Dashboard } from './components/Dashboard';

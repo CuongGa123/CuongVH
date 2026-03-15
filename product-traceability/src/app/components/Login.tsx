@@ -1,3 +1,7 @@
+/**
+ * Copyright (c) 2026 CÔNG TY TNHH TOLATECH
+ * All rights reserved.
+ */
 import { useState } from 'react';
 import { Truck, Eye, EyeOff, LogIn } from 'lucide-react';
 import { Card, CardContent } from './ui/card';
@@ -42,17 +46,38 @@ export function Login() {
   const [error, setError] = useState('');
   const [selectedRole, setSelectedRole] = useState<UserRole | null>(null);
 
+  // Log login event to database
+  const logLoginEvent = (username: string, role: string) => {
+    try {
+      fetch('/api/login-log.php', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          app_name: 'product-traceability',
+          username,
+          user_role: role,
+          user_agent: navigator.userAgent,
+        }),
+      }).catch(() => {}); // fire-and-forget
+    } catch {}
+  };
+
   const handleEmailLogin = () => {
     setError('');
     const success = login(email);
     if (!success) {
       setError('Email không tồn tại hoặc tài khoản đã bị vô hiệu hóa');
+    } else {
+      const user = users.find(u => u.email === email);
+      if (user) logLoginEvent(user.email, user.role);
     }
   };
 
   const handleRoleLogin = () => {
     if (selectedRole) {
       loginAsRole(selectedRole);
+      const user = users.find(u => u.role === selectedRole && u.isActive);
+      logLoginEvent(user?.email || selectedRole, selectedRole);
     }
   };
 
@@ -216,6 +241,9 @@ export function Login() {
           </Card>
         )}
       </div>
+      <footer className="mt-8 text-center text-xs text-gray-400">
+        © 2026 CÔNG TY TNHH TOLATECH. Tất cả các quyền được bảo lưu.
+      </footer>
     </div>
   );
 }

@@ -1,3 +1,7 @@
+/**
+ * Copyright (c) 2026 CÔNG TY TNHH TOLATECH
+ * All rights reserved.
+ */
 // Mock data for IoT sensors and field monitoring
 
 export interface SensorReading {
